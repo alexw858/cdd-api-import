@@ -10,6 +10,8 @@ from sdf_processor import process_sdf
 
 def main():
 
+    EMAIL_DOMAIN = "@sbpdiscovery.org"
+
     #separator for start of run
     logger.info("\n")
     logger.info("=" * 60)
@@ -25,8 +27,12 @@ def main():
             logger.error(f"Skipping {username}: no stored credentials found")
             continue
 
+        user_email=f"{username}{EMAIL_DOMAIN}"
+        logger.info(f"Processing files for {username} ({user_email})")
+
         for sdf in sdf_files:
-            process_sdf(sdf_path=sdf, api_key=api_key, vault_id=VAULT_ID, user_email=USER_EMAIL)
+            # process_sdf(sdf_path=sdf, api_key=api_key, vault_id=VAULT_ID, user_email=USER_EMAIL)
+            process_sdf(sdf_path=sdf, api_key=api_key, vault_id=VAULT_ID, user_email=user_email)
 
         # separator in log file after all files for current user are done
         logger.info(f"Completed processing for {username}")

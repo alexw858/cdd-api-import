@@ -39,4 +39,4 @@ SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD") #TESTING
 # SMTP_FROM = os.environ.get("SMTP_FROM")
 
 
-USER_EMAIL = os.getenv("USER_EMAIL")
+# USER_EMAIL = os.getenv("USER_EMAIL")
