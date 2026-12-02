@@ -4,6 +4,10 @@ from config import SHARED_FOLDER, logger
 def discover_user_files(shared_folder=SHARED_FOLDER):
     user_files = {}
 
+    if not shared_folder:
+        logger.error("SHARED_FOLDER is not set in .env")
+        return user_files
+    
     if not os.path.isdir(shared_folder):
         logger.error(f"Shared folder not accessible: {shared_folder}")
         return user_files #exit with empty dict after reporting error

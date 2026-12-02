@@ -21,22 +21,29 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# SHARED_FOLDER = r"\\alpha\prebys_center\Chemical_Library_Screening\awooten\Users"
-SHARED_FOLDER = r"\\alpha\prebys_center\Chemical_Library_Screening\CDD Vault\CDD API\User SDFs to Upload"
+SHARED_FOLDER = os.environ.get("SHARED_FOLDER")
 
 VAULT_ID = os.getenv("CDD_VAULT_ID")
 
 
-
-# MAPPING_TEMPLATE = "AW SDF Import Test3"
-MAPPING_TEMPLATE = "AW SDF Import Test4"
+MAPPING_TEMPLATE = os.environ.get("MAPPING_TEMPLATE")
 
 #SMTP Credentials
-SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-SMTP_PORT = int(os.environ.get("SMTP_PORT", 587))
-SMTP_USER = os.environ.get("SMTP_USER") #TESTING
-SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD") #TESTING
-# SMTP_FROM = os.environ.get("SMTP_FROM")
+# # SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
+# SMTP_HOST = os.environ.get("SMTP_HOST")
+# SMTP_PORT = int(os.environ.get("SMTP_PORT", 587))
+# SMTP_USER = os.environ.get("SMTP_USER") #TESTING
+# SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD") #TESTING
+# # SMTP_FROM = os.environ.get("SMTP_FROM")
 
+#Internal SMTP relay (preferred; no authentication needed)
+RELAY_HOST = os.environ.get("RELAY_HOST")
+RELAY_PORT = int(os.environ.get("RELAY_PORT", 25))
+RELAY_FROM = os.environ.get("RELAY_FROM")
 
-# USER_EMAIL = os.getenv("USER_EMAIL")
+#Fallback SMTP account for sending emails if internal relay host not working (any provider; requires login)
+FALLBACK_SMTP_HOST = os.environ.get("FALLBACK_SMTP_HOST")
+FALLBACK_SMTP_PORT = int(os.environ.get("FALLBACK_SMTP_PORT", 587))
+FALLBACK_SMTP_USER = os.environ.get("FALLBACK_SMTP_USER")
+FALLBACK_SMTP_PASSWORD = os.environ.get("FALLBACK_SMTP_PASSWORD")
+FALLBACK_SMTP_FROM = os.environ.get("FALLBACK_SMTP_FROM") or FALLBACK_SMTP_USER #override for some providers using login name that isn't an email address
