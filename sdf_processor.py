@@ -1,5 +1,6 @@
 from config import logger, LOG_FILE, MAPPING_TEMPLATE
 from sdf_utils import load_sdf, check_sdf, extract_project_name
+from sdf_attachments import check_attachments, build_upload_zip, cleanup_upload_zip
 # from cdd_client import get_projects, get_mapping_templates, validate_project, validate_template, post_slurp
 from cdd_client import get_projects, get_mapping_templates, build_project_maps, resolve_project, validate_template, post_slurp
 from email_utils import send_status_email
@@ -11,6 +12,7 @@ def process_sdf(sdf_path, api_key, vault_id, user_email):
         logger.info(f"Starting import: {sdf_path}")
         sdf_contents = load_sdf(filename=sdf_path)
         check_sdf(sdf_contents=sdf_contents)
+        attachment_paths = check_attachments(sdf_contents, sdf_path)
 
         #extract project name from sdf
         # project_name = extract_project_name(sdf_contents=sdf_contents)
@@ -33,7 +35,25 @@ def process_sdf(sdf_path, api_key, vault_id, user_email):
 
         #upload data to CDD
         # post_slurp(sdf_filepath=sdf_path, project_name=project_name, template_name=MAPPING_TEMPLATE, api_key=api_key, vault_id=vault_id)
-        post_slurp(sdf_filepath=sdf_path, project_name=resolved_project, template_name=MAPPING_TEMPLATE, api_key=api_key, vault_id=vault_id)
+        # post_slurp(sdf_filepath=sdf_path, project_name=resolved_project, template_name=MAPPING_TEMPLATE, api_key=api_key, vault_id=vault_id)
+        upload_path = sdf_path
+        zip_path = None
+        try:
+            if attachment_paths:
+                zip_path = build_upload_zip(sdf_path, attachment_paths)
+                upload_path = zip_path
+
+            post_slurp(sdf_filepath=upload_path, 
+                       project_name=resolved_project, 
+                       template_name=MAPPING_TEMPLATE, 
+                       api_key=api_key, 
+                       vault_id=vault_id
+                       )
+        finally:
+            if zip_path:
+                cleanup_upload_zip(zip_path=zip_path)
+
+
         logger.info(f"Import completed successfully: {sdf_path}")
 
         send_status_email(

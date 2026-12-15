@@ -28,6 +28,13 @@ VAULT_ID = os.getenv("CDD_VAULT_ID")
 
 MAPPING_TEMPLATE = os.environ.get("MAPPING_TEMPLATE")
 
+#grab all possible analytical file fields in SDF for each chemical
+ANALYTICAL_FILE_FIELDS = [
+    name.strip()
+    for name in os.environ.get("ANALYTICAL_FILE_FIELDS", "").split(",")
+    if name.strip()
+]
+
 #SMTP Credentials
 # # SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 # SMTP_HOST = os.environ.get("SMTP_HOST")

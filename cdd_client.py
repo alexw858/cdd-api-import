@@ -109,7 +109,8 @@ def post_slurp(sdf_filepath, project_name, template_name, api_key, vault_id):
                 "file": sdf_file, 
                 "json": (None, json.dumps(payload), "application/json")
             }, 
-            timeout=30 #seconds
+            # timeout=30 #seconds
+            timeout=(10, 120) # (connect, read) timeouts respectively
     )
     response_post.close()
 
